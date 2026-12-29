@@ -45,6 +45,7 @@ export default function ServerDisks({
           data={
             stats?.disks.map((disk) => ({
               ...disk,
+              free_gb: disk.total_gb - disk.used_gb,
               percentage: 100 * (disk.used_gb / disk.total_gb),
             })) ?? []
           }
@@ -63,6 +64,13 @@ export default function ServerDisks({
                 <SortableHeader column={column} title="Used" sortDescFirst />
               ),
               cell: ({ row }) => <>{row.original.used_gb.toFixed(2)} GB</>,
+            },
+            {
+              accessorKey: "free_gb",
+              header: ({ column }) => (
+                <SortableHeader column={column} title="Free" sortDescFirst />
+              ),
+              cell: ({ row }) => <>{row.original.free_gb.toFixed(2)} GB</>,
             },
             {
               accessorKey: "total_gb",
