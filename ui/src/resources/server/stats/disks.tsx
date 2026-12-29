@@ -1,4 +1,5 @@
 import { ICONS } from "@/lib/icons";
+import { formatDiskSize } from "@/lib/stats";
 import { DataTable, SortableHeader } from "mogh_ui";
 import { Section } from "mogh_ui";
 import { ShowHideButton } from "mogh_ui";
@@ -27,15 +28,19 @@ export default function ServerDisks({
         <Group ml={{ md: "xl" }} gap="md">
           <Group gap="xs" wrap="nowrap">
             <Text c="dimmed">Used:</Text>
-            <Text>{diskUsed?.toFixed(2)} GB</Text>
+            <Text>{diskUsed !== undefined && formatDiskSize(diskUsed)}</Text>
           </Group>
           <Group gap="xs" wrap="nowrap">
             <Text c="dimmed">Free:</Text>
-            <Text>{(diskTotal && diskUsed) ? (diskTotal - diskUsed).toFixed(2) : "0.00"} GB</Text>
+            <Text>
+              {diskTotal !== undefined &&
+                diskUsed !== undefined &&
+                formatDiskSize(diskTotal - diskUsed)}
+            </Text>
           </Group>
           <Group gap="xs" wrap="nowrap">
             <Text c="dimmed">Total:</Text>
-            <Text>{diskTotal?.toFixed(2)} GB</Text>
+            <Text>{diskTotal !== undefined && formatDiskSize(diskTotal)}</Text>
           </Group>
           <ShowHideButton show={show} setShow={setShow} />
         </Group>
@@ -67,21 +72,21 @@ export default function ServerDisks({
               header: ({ column }) => (
                 <SortableHeader column={column} title="Used" sortDescFirst />
               ),
-              cell: ({ row }) => <>{row.original.used_gb.toFixed(2)} GB</>,
+              cell: ({ row }) => <>{formatDiskSize(row.original.used_gb)}</>,
             },
             {
               accessorKey: "free_gb",
               header: ({ column }) => (
                 <SortableHeader column={column} title="Free" sortDescFirst />
               ),
-              cell: ({ row }) => <>{row.original.free_gb.toFixed(2)} GB</>,
+              cell: ({ row }) => <>{formatDiskSize(row.original.free_gb)}</>,
             },
             {
               accessorKey: "total_gb",
               header: ({ column }) => (
                 <SortableHeader column={column} title="Total" sortDescFirst />
               ),
-              cell: ({ row }) => <>{row.original.total_gb.toFixed(2)} GB</>,
+              cell: ({ row }) => <>{formatDiskSize(row.original.total_gb)}</>,
             },
             {
               accessorKey: "percentage",
