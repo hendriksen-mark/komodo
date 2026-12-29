@@ -30,6 +30,10 @@ export default function ServerDisks({
             <Text>{diskUsed?.toFixed(2)} GB</Text>
           </Group>
           <Group gap="xs" wrap="nowrap">
+            <Text c="dimmed">Free:</Text>
+            <Text>{(diskTotal && diskUsed) ? (diskTotal - diskUsed).toFixed(2) : "0.00"} GB</Text>
+          </Group>
+          <Group gap="xs" wrap="nowrap">
             <Text c="dimmed">Total:</Text>
             <Text>{diskTotal?.toFixed(2)} GB</Text>
           </Group>
