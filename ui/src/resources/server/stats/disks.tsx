@@ -42,6 +42,14 @@ export default function ServerDisks({
             <Text c="dimmed">Total:</Text>
             <Text>{diskTotal !== undefined && formatDiskSize(diskTotal)}</Text>
           </Group>
+          <Group gap="xs" wrap="nowrap">
+            <Text c="dimmed">Percentage:</Text>
+            <Text>
+              {diskTotal !== undefined &&
+                diskUsed !== undefined &&
+                ((diskUsed / diskTotal) * 100).toFixed(2)}% Full
+            </Text>
+          </Group>
           <ShowHideButton show={show} setShow={setShow} />
         </Group>
       }
