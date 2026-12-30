@@ -3,7 +3,7 @@ import { Types } from "komodo_client";
 import { useServerThresholds } from "@/resources/server/hooks";
 import { hexColorByIntention } from "mogh_ui";
 import { ICONS } from "@/lib/icons";
-import { usagePercent } from "@/lib/stats";
+import { formatDiskSize, usagePercent } from "@/lib/stats";
 
 export default function ServerDiskUsage({
   id,
@@ -68,8 +68,8 @@ export default function ServerDiskUsage({
           </Group>
           <Text>-</Text>
           <Group gap="0.4rem">
-            {disk.used_gb.toFixed(1)} GB <Text c="dimmed">of</Text>{" "}
-            {disk.total_gb.toFixed(1)} GB <Text c="dimmed">in use</Text> (
+            {formatDiskSize(disk.used_gb)} <Text c="dimmed">of</Text>{" "}
+            {formatDiskSize(disk.total_gb)} <Text c="dimmed">in use</Text> (
             {usagePercent(disk.used_gb, disk.total_gb)?.toFixed(1) ?? "N/A"} %)
           </Group>
         </Group>

@@ -4,6 +4,7 @@ import { Types } from "komodo_client";
 import { useRead } from "@/lib/hooks";
 import { useIsServerAvailable } from "../hooks";
 import { ICONS } from "@/lib/icons";
+import { formatDiskSize } from "@/lib/stats";
 
 export default function ServerSystemInfo({
   id,
@@ -68,7 +69,8 @@ export default function ServerSystemInfo({
           },
           {
             header: "Total Disk Size",
-            accessorFn: ({ diskTotal }) => `${diskTotal?.toFixed(2)} GB`,
+            accessorFn: ({ diskTotal }) =>
+              diskTotal === undefined ? "N/A" : formatDiskSize(diskTotal),
           },
         ]}
       />

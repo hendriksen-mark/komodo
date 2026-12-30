@@ -1,7 +1,7 @@
 import { ICONS } from "@/lib/icons";
 import { Section } from "mogh_ui";
 import { StatBar } from "mogh_ui";
-import { usagePercent } from "@/lib/stats";
+import { formatDiskSize, usagePercent } from "@/lib/stats";
 import { Group, Stack } from "@mantine/core";
 import { Types } from "komodo_client";
 import { useFullServer } from "@/resources/server";
@@ -42,8 +42,8 @@ export default function ServerCurrentStats({
             description={
               !!totalDisk && (
                 <>
-                  <b>{(usedDisk ?? 0).toFixed(1)} GB</b> of{" "}
-                  <b>{totalDisk.toFixed(1)} GB</b> in use
+                  <b>{formatDiskSize(usedDisk ?? 0)}</b> of{" "}
+                  <b>{formatDiskSize(totalDisk)}</b> in use
                 </>
               )
             }

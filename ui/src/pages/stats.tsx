@@ -46,7 +46,7 @@ import {
   STAT_TYPES,
 } from "@/resources/server/stats/charts";
 import { StatBar } from "mogh_ui";
-import { usagePercent } from "@/lib/stats";
+import { formatDiskSize, usagePercent } from "@/lib/stats";
 import { ReactNode, useMemo } from "react";
 import {
   CartesianGrid,
@@ -274,8 +274,8 @@ function CurrentStatsSummary({ servers }: { servers: Types.ServerListItem[] }) {
           description={
             diskTotal > 0 && (
               <>
-                <b>{diskUsed.toFixed(1)} GB</b> of{" "}
-                <b>{diskTotal.toFixed(1)} GB</b> in use
+                <b>{formatDiskSize(diskUsed)}</b> of{" "}
+                <b>{formatDiskSize(diskTotal)}</b> in use
               </>
             )
           }

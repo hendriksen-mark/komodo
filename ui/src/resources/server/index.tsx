@@ -21,6 +21,7 @@ import BatchExecutions from "@/resources/batch-executions";
 import { ServerLoadAverage } from "./stats/current/load-average";
 import { ServerRamUsage } from "./stats/current/ram";
 import ServerDiskUsage from "./diskUsage";
+import { formatDiskSize } from "@/lib/stats";
 import ServerCpuUsage from "./stats/current/cpu";
 import { HoverError } from "mogh_ui";
 
@@ -274,7 +275,7 @@ export const ServerComponents: RequiredResourceComponents<
             {/* Focusable: the card also opens on keyboard focus. */}
             <Group gap="xs" tabIndex={0}>
               <ICONS.Disk size="1rem" />
-              {diskTotalGb?.toFixed(2).concat(" GB") ?? "N/A"}
+              {diskTotalGb === undefined ? "N/A" : formatDiskSize(diskTotalGb)}
             </Group>
           </HoverCard.Target>
           <HoverCard.Dropdown>
