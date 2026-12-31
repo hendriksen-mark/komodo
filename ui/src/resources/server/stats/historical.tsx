@@ -202,8 +202,13 @@ function StatChart({
     [data, isMemory],
   );
 
+  const memTickDecimals =
+    memTotal > 0 && memTotal <= 2 ? 2 : memTotal <= 10 ? 1 : 0;
+
   const yTickFormatter = (value: number) =>
-    isMemory ? `${value.toFixed(0)} GB` : fmtStatTick(type, value);
+    isMemory
+      ? `${value.toFixed(memTickDecimals)} GB`
+      : fmtStatTick(type, value);
 
   const gradientId = (label: string) =>
     `grad-${serverId}-${type.replace(/\s+/g, "-")}-${label.replace(/\s+/g, "-")}`;
