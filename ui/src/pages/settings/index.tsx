@@ -12,6 +12,7 @@ import SettingsUsers from "./users";
 import SettingsLogin from "./login";
 import SettingsSupporter from "./supporter";
 import { Heart } from "lucide-react";
+import SettingsDisplay from "./display";
 
 const Resources = lazy(() => import("@/pages/resources"));
 
@@ -28,6 +29,11 @@ export default function Settings() {
   // apis, so they are hidden from non admins. Login is also shown to
   // super admins.
   const tabs: (Tab & { value: SettingsView })[] = [
+    {
+      value: "Display",
+      content: <SettingsDisplay />,
+      icon: ICONS.Settings,
+    },
     {
       value: "Variables",
       content: <SettingsVariables />,

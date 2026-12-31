@@ -3,6 +3,7 @@ import { keepPreviousData } from "@tanstack/react-query";
 import {
   useCanCreate,
   useDebouncedTermSearch,
+  useDashboardPreferences,
   useRead,
   useTagsFilter,
   useTemplatesQueryBehavior,
@@ -12,6 +13,7 @@ import {
   RequiredResourceComponents,
   ResourceComponents,
   ResourceTypeDependent,
+  SIDEBAR_RESOURCES,
   UsableResource,
 } from "@/resources";
 import { ICONS } from "@/lib/icons";
@@ -27,18 +29,22 @@ import TemplateQuerySelector from "@/components/template-query-selector";
 
 export default function DashboardTables() {
   const { search, setSearch, terms } = useDebouncedTermSearch();
+  const { preferences } = useDashboardPreferences();
+  const hiddenResources = preferences.hiddenResources ?? [];
 
   const Tables = useMemo(
     () =>
-      Object.entries(ResourceComponents).map(([type, RC]) => (
-        <TableSection
-          key={type}
-          type={type as UsableResource}
-          RC={RC}
-          terms={terms}
-        />
-      )),
-    [terms],
+      SIDEBAR_RESOURCES.filter((type) => !hiddenResources.includes(type)).map(
+        (type) => (
+          <TableSection
+            key={type}
+            type={type}
+            RC={ResourceComponents[type]}
+            terms={terms}
+          />
+        ),
+      ),
+    [terms, hiddenResources],
   );
   return (
     <Stack gap="xl">

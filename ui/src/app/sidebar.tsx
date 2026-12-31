@@ -4,10 +4,16 @@ import { SIDEBAR_RESOURCES } from "@/resources";
 import { Button, Divider, ScrollArea, Stack, Text } from "@mantine/core";
 import { ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { useDashboardPreferences } from "@/lib/hooks";
 
 const Sidebar = ({ close }: { close: () => void }) => {
   const location = useLocation().pathname;
   const linkProps = { location, close };
+  const { preferences } = useDashboardPreferences();
+  const hiddenResources = preferences.hiddenResources ?? [];
+  const resources = SIDEBAR_RESOURCES.filter(
+    (type) => !hiddenResources.includes(type),
+  );
   return (
     <Stack justify="space-between" gap="md" h="96%" m="xl" mt="24" mr="md">
       {/* TOP AREA (scrolling) */}
@@ -47,7 +53,7 @@ const Sidebar = ({ close }: { close: () => void }) => {
             my="0.1rem"
           />
 
-          {SIDEBAR_RESOURCES.map((type) => {
+          {resources.map((type) => {
             const Icon = ICONS[type];
             return (
               <SidebarLink

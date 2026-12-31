@@ -1342,6 +1342,7 @@ export function useTemplatesQueryBehavior() {
 }
 
 export type SettingsView =
+  | "Display"
   | "Variables"
   | "Tags"
   | "Builders"
@@ -1384,13 +1385,15 @@ export function useContainerPortsMap(ports: Types.Port[]) {
 interface DashboardPreferences {
   showServerStats: boolean;
   showTables: boolean;
+  hiddenResources: UsableResource[];
 }
 
-const dashboardPreferencesAtom = atomWithStorage(
+const dashboardPreferencesAtom = atomWithStorage<DashboardPreferences>(
   "komodo-dashboard-preferences-v2",
   {
     showServerStats: false,
     showTables: false,
+    hiddenResources: [],
   },
 );
 
@@ -1406,7 +1409,9 @@ export function useDashboardPreferences() {
     setPreferences({ ...preferences, [key]: value });
   };
 
-  const togglePreference = <K extends keyof DashboardPreferences>(key: K) => {
+  const togglePreference = (
+    key: "showServerStats" | "showTables",
+  ) => {
     updatePreference(key, !preferences[key]);
   };
 

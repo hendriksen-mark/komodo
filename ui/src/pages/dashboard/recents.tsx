@@ -26,12 +26,14 @@ import ServerStatsCard from "@/resources/server/stats-card";
 import { FancyCard } from "mogh_ui";
 
 export default function DashboardRecents() {
+  const { preferences } = useDashboardPreferences();
+  const hiddenResources = preferences.hiddenResources ?? [];
   return (
     <Stack>
       <DashboardNoResources />
-      {SIDEBAR_RESOURCES.map((type) => (
-        <RecentRow key={type} type={type} />
-      ))}
+      {SIDEBAR_RESOURCES.filter((type) => !hiddenResources.includes(type)).map(
+        (type) => <RecentRow key={type} type={type} />,
+      )}
     </Stack>
   );
 }
